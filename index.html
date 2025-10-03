@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Goodness Mbia.D Foundation</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      footer {
+        background: #111;
+        color: #ddd;
+        text-align: center;
+        padding: 30px 20px;
+        margin-top: 50px;
+      }
+      footer a {
+        color: #ddd;
+        text-decoration: none;
+        margin: 0 10px;
+      }
+      footer a:hover {
+        color: white;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      .payment-nav {
+        background: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        padding: 20px;
+      }
+
+      .payment-nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .toggle-btn {
+        display: none;
+        font-size: 1.5em;
+        background: none;
+        border: none;
+        color: #0066a1;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .payment-nav a {
+        background: #f8f9fa;
+        color: #0066a1;
+        padding: 12px 25px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .payment-nav a:hover {
+        background: #0066a1;
+        color: white;
+        border-color: #0066a1;
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 768px) {
+        .toggle-btn {
+          display: block;
+        }
+
+        .nav-links {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          position: absolute;
+          top: 70px;
+          left: 0;
+          background: white;
+          padding: 20px;
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        .payment-nav-container {
+          gap: 10px;
+        }
+
+        .payment-nav a {
+          padding: 10px 15px;
+          font-size: 0.9em;
+          display: block;
+          text-align: center;
+        }
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #0066a1 0%, #0099cc 100%);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 3em;
+        margin-bottom: 20px;
+        word-wrap: break-word;
+      }
+
+      .hero p {
+        font-size: 1.3em;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2em;
+        }
+
+        .hero p {
+          font-size: 1.1em;
+        }
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+
+      .stories-section {
+        margin-bottom: 60px;
+      }
+
+      .stories-section h2 {
+        color: #0066a1;
+        font-size: 2.2em;
+        margin-bottom: 20px;
+        text-align: center;
+        word-wrap: break-word;
+      }
+
+      .story-card {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .story-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .story-card h3 {
+        color: #0066a1;
+        font-size: 1.6em;
+        margin-bottom: 15px;
+      }
+
+      .story-card p {
+        color: #555;
+        line-height: 1.8;
+      }
+
+      @media (max-width: 768px) {
+        .stories-section h2 {
+          font-size: 1.6em;
+        }
+
+        .story-card h3 {
+          font-size: 1.4em;
+        }
+      }
+
+      .mission-section {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .mission-section h2 {
+        color: #0066a1;
+        font-size: 2.2em;
+        margin-bottom: 20px;
+        word-wrap: break-word;
+      }
+
+      .mission-section p {
+        font-size: 1.1em;
+        color: #555;
+        max-width: 800px;
+        margin: 0 auto 40px;
+      }
+
+      .mission-section ul {
+        list-style: none;
+        padding: 0;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .mission-section ul li {
+        padding: 15px 0;
+        border-bottom: 1px solid #ddd;
+        font-size: 1.1em;
+      }
+
+      .mission-section ul li:before {
+        content: "✓ ";
+        color: #8dc63f;
+        font-weight: bold;
+        margin-right: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .mission-section h2 {
+          font-size: 1.6em;
+        }
+      }
+
+      .cta-box {
+        background: linear-gradient(135deg, #8dc63f 0%, #7ab32e 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 10px;
+        text-align: center;
+        margin: 40px 0;
+      }
+
+      .cta-box h3 {
+        font-size: 1.8em;
+        margin-bottom: 15px;
+      }
+
+      .cta-box p {
+        font-size: 1.1em;
+        margin-bottom: 25px;
+      }
+
+      .cta-box a {
+        display: inline-block;
+        background: white;
+        color: #0066a1;
+        padding: 15px 40px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1em;
+        transition: transform 0.3s ease;
+      }
+
+      .cta-box a:hover {
+        transform: scale(1.05);
+      }
+
+      .contact-info {
+        text-align: center;
+        margin-top: 60px;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-info h3 {
+        color: #0066a1;
+        margin-bottom: 20px;
+      }
+
+      .contact-info p {
+        margin: 10px 0;
+        color: #555;
+      }
+
+      .contact-info a {
+        color: #0066a1;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .contact-info a:hover {
+        color: #8dc63f;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="payment-nav">
+      <div class="payment-nav-container">
+        <button class="toggle-btn" onclick="toggleMenu()">☰</button>
+        <div class="nav-links" id="navLinks">
+          <a href="index.html">🏠 Home</a>
+          <a href="about.html">ℹ️ About</a>
+          <a href="blog.html">📝 Blog</a>
+          <a href="contact.html">📧 Contact</a>
+          <a href="donate.html">💸 Donate</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>Welcome to Goodness Mbia.D Foundation</h1>
+      <p>
+        A non-governmental, non-profit organization established in Accra, Ghana,
+        on September 18, 2025, dedicated to transforming lives through
+        education, empowerment, and community support.
+      </p>
+    </div>
+
+    <div class="container">
+      <div class="stories-section">
+        <h2>Stories of Impact</h2>
+        <div class="story-card">
+          <h3>Helping Kwame Rebuild</h3>
+          <p>
+            Last year, we met Kwame, a single father in Accra struggling to
+            support his family after losing his job. With your donations, we
+            provided him with vocational training in carpentry and a small grant
+            to start his own workshop. Today, Kwame employs two others and
+            supports his children’s education—proof that one act of kindness can
+            ripple outward.
+          </p>
+        </div>
+      </div>
+
+      <div class="mission-section">
+        <h2>Our Mission</h2>
+        <p>
+          As outlined in our constitution, the Goodness Mbia.D Foundation is
+          committed to uplifting underprivileged communities. Our primary aims
+          include:
+        </p>
+        <ul>
+          <li>
+            Providing educational support, scholarships, and learning materials
+            to underprivileged children and youth.
+          </li>
+          <li>
+            Empowering women and youth through skill acquisition, vocational
+            training, and entrepreneurship programs.
+          </li>
+          <li>
+            Initiating and supporting community development projects, including
+            sanitation and environmental sustainability efforts.
+          </li>
+          <li>
+            Advocating for the welfare and rights of vulnerable groups in
+            society.
+          </li>
+          <li>
+            Collaborating with local and international organizations, government
+            agencies, and donors to achieve these objectives.
+          </li>
+        </ul>
+        <p>
+          Based in Accra at AKOTIANA CL GL-083-6376, we operate as a
+          non-partisan entity, focusing solely on sustainable change.
+        </p>
+      </div>
+
+      <div class="cta-box">
+        <h3>Ready to Get Involved?</h3>
+        <p>
+          Every contribution helps us reach more people like Kwame. Explore how
+          you can support our cause.
+        </p>
+        <a href="donate.html">Donate Now</a>
+      </div>
+
+      <div class="contact-info">
+        <h3>Stay Connected</h3>
+        <p>Reach out or visit us:</p>
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:goodnessmbiadfoundation@gmail.com"
+            >goodnessmbiadfoundation@gmail.com</a
+          >
+        </p>
+        <p>
+          <strong>Phone:</strong>
+          <a href="tel:+233598970549">(233) 059 897 0549</a>
+        </p>
+        <p><strong>Address:</strong> Accra, Ghana AKOTIANA CL GL-083-6376</p>
+      </div>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        const navLinks = document.getElementById("navLinks");
+        navLinks.classList.toggle("active");
+      }
+    </script>
+    <footer>
+      <p>&copy; 2025 Goodness Mbia Foundation. All rights reserved.</p>
+      <p>
+        <a href="#">Facebook</a> | <a href="#">Instagram</a> |
+        <a href="#">LinkedIn</a>
+      </p>
+    </footer>
+  </body>
+</html>

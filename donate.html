@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donate - Goodness Mbia.D Foundation</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      .payment-nav {
+        background: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        padding: 20px;
+      }
+
+      .payment-nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .payment-nav a {
+        background: #f8f9fa;
+        color: #0066a1;
+        padding: 12px 25px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .payment-nav a:hover {
+        background: #0066a1;
+        color: white;
+        border-color: #0066a1;
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 768px) {
+        .payment-nav-container {
+          gap: 10px;
+        }
+
+        .payment-nav a {
+          padding: 10px 15px;
+          font-size: 0.9em;
+        }
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #0066a1 0%, #0099cc 100%);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 3em;
+        margin-bottom: 20px;
+        word-wrap: break-word;
+      }
+
+      .hero p {
+        font-size: 1.3em;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2em;
+        }
+
+        .hero p {
+          font-size: 1.1em;
+        }
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+
+      .impact-section {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .impact-section h2 {
+        color: #0066a1;
+        font-size: 2.2em;
+        margin-bottom: 20px;
+        word-wrap: break-word;
+      }
+
+      .impact-section p {
+        font-size: 1.1em;
+        color: #555;
+        max-width: 800px;
+        margin: 0 auto 40px;
+      }
+
+      @media (max-width: 768px) {
+        .impact-section h2 {
+          font-size: 1.6em;
+        }
+      }
+
+      .impact-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+      }
+
+      .impact-card {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .impact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .impact-card .icon {
+        font-size: 3em;
+        margin-bottom: 15px;
+      }
+
+      .impact-card h3 {
+        color: #0066a1;
+        margin-bottom: 10px;
+        font-size: 1.4em;
+      }
+
+      .impact-card p {
+        color: #555;
+      }
+
+      .donation-methods {
+        margin-bottom: 60px;
+      }
+
+      .donation-methods h2 {
+        color: #0066a1;
+        font-size: 2.2em;
+        margin-bottom: 30px;
+        text-align: center;
+        word-wrap: break-word;
+      }
+
+      @media (max-width: 768px) {
+        .donation-methods h2 {
+          font-size: 1.6em;
+        }
+      }
+
+      .methods-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .method-card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        border-top: 5px solid #8dc63f;
+      }
+
+      .method-card h3 {
+        color: #0066a1;
+        font-size: 1.6em;
+        margin-bottom: 20px;
+      }
+
+      .method-card p {
+        color: #555;
+        margin-bottom: 15px;
+      }
+
+      .method-card .detail {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+        font-family: monospace;
+        word-break: break-all;
+      }
+
+      .method-card .detail strong {
+        color: #0066a1;
+        display: block;
+        margin-bottom: 5px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .cta-box {
+        background: linear-gradient(135deg, #8dc63f 0%, #7ab32e 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 10px;
+        text-align: center;
+        margin: 40px 0;
+      }
+
+      .cta-box h3 {
+        font-size: 1.8em;
+        margin-bottom: 15px;
+      }
+
+      .cta-box p {
+        font-size: 1.1em;
+        margin-bottom: 25px;
+      }
+
+      .cta-box a {
+        display: inline-block;
+        background: white;
+        color: #0066a1;
+        padding: 15px 40px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1em;
+        transition: transform 0.3s ease;
+      }
+
+      .cta-box a:hover {
+        transform: scale(1.05);
+      }
+
+      .other-ways {
+        background: #f8f9fa;
+        padding: 40px;
+        border-radius: 10px;
+        margin-top: 40px;
+      }
+
+      .other-ways h3 {
+        color: #0066a1;
+        font-size: 1.8em;
+        margin-bottom: 20px;
+      }
+
+      .other-ways ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .other-ways ul li {
+        padding: 15px 0;
+        border-bottom: 1px solid #ddd;
+        font-size: 1.1em;
+      }
+
+      .other-ways ul li:before {
+        content: "✓ ";
+        color: #8dc63f;
+        font-weight: bold;
+        margin-right: 10px;
+      }
+
+      .contact-info {
+        text-align: center;
+        margin-top: 60px;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .contact-info h3 {
+        color: #0066a1;
+        margin-bottom: 20px;
+      }
+
+      .contact-info p {
+        margin: 10px 0;
+        color: #555;
+      }
+
+      .contact-info a {
+        color: #0066a1;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .contact-info a:hover {
+        color: #8dc63f;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="payment-nav">
+      <div class="payment-nav-container">
+        <a href="bank transfer.html">🌍 Bank Transfer</a>
+        <a href="/momo.html">📱 Mobile Money</a>
+        <a href="online payment method.html">💳 Online Payment</a>
+        <a href="crypto currency page.html">🪙 Cryptocurrency</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>Make a Difference Today</h1>
+      <p>
+        Your donation helps us empower communities, educate children, and create
+        lasting change in Ghana
+      </p>
+    </div>
+
+    <div class="container">
+      <div class="impact-section">
+        <h2>Your Impact</h2>
+        <p>
+          Every donation, no matter the size, makes a real difference in the
+          lives of those we serve. Here's how your contribution helps:
+        </p>
+
+        <div class="impact-cards">
+          <div class="impact-card">
+            <div class="icon">📚</div>
+            <h3>Education</h3>
+            <p>
+              Provide scholarships, books, and learning materials to
+              underprivileged children
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <div class="icon">💼</div>
+            <h3>Empowerment</h3>
+            <p>
+              Fund vocational training and entrepreneurship programs for youth
+              and women
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <div class="icon">🏘️</div>
+            <h3>Community</h3>
+            <p>
+              Support infrastructure, sanitation, and environmental
+              sustainability projects
+            </p>
+          </div>
+
+          <div class="impact-card">
+            <div class="icon">❤️</div>
+            <h3>Advocacy</h3>
+            <p>
+              Champion the rights and welfare of vulnerable groups in our
+              society
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <h3>Ready to Make an Impact?</h3>
+        <p>
+          Contact us today to discuss your donation or learn more about how you
+          can support our mission
+        </p>
+        <a href="mailto:goodnessmbiadfoundation@gmail.com">Get in Touch</a>
+      </div>
+
+      <div class="other-ways">
+        <h3>Other Ways to Support</h3>
+        <ul>
+          <li>
+            Become a monthly recurring donor to provide consistent support
+          </li>
+          <li>Donate goods, books, or educational materials</li>
+          <li>Sponsor a child's education for a year</li>
+          <li>Partner with us on specific projects or initiatives</li>
+          <li>Volunteer your time and expertise</li>
+          <li>Spread the word about our work on social media</li>
+          <li>Organize a fundraising event in your community</li>
+        </ul>
+      </div>
+
+      <div class="contact-info">
+        <h3>Questions About Donating?</h3>
+        <p>We're here to help! Reach out to us:</p>
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:goodnessmbiadfoundation@gmail.com"
+            >goodnessmbiadfoundation@gmail.com</a
+          >
+        </p>
+        <p>
+          <strong>Phone:</strong>
+          <a href="tel:+233598970549">(233) 059 897 0549</a>
+        </p>
+        <p><strong>Address:</strong> Accra, Ghana AKOTIANA CL GL-083-6376</p>
+        <p style="margin-top: 20px; color: #666; font-size: 0.95em">
+          All donations are used solely for the Foundation's charitable
+          objectives. We are committed to transparency and accountability.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
